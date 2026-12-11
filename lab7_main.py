@@ -40,7 +40,7 @@ def idft_approx(X: np.ndarray, M: int) -> np.ndarray:
     X_trunc[-M:] = X[-M:]
 
     # TODO: 3. Виконати обернене перетворення і повернути дійсну частину (np.real)
-    
+
     N = X.size
     n = np.arange(N).reshape((N, 1))
     k = np.arange(N)
@@ -50,6 +50,18 @@ def idft_approx(X: np.ndarray, M: int) -> np.ndarray:
 
 def fft_recursive(x: np.ndarray) -> np.ndarray:
     """Рекурсивний алгоритм ШПФ (Кулі — Тьюкі) для N = 2^p."""
-    # TODO: Реалізувати базовий випадок (N <= 1) та рекурсивне розбиття на x[::2] і
-    x[1::2]
-    pass
+    # TODO: Реалізувати базовий випадок (N <= 1) та рекурсивне розбиття на x[::2] і x[1::2]
+
+    N = x.size
+    if N <= 1:
+        return x.astype(np.complex128)
+    even = fft_recursive(x[::2])
+    odd = fft_recursive(x[1::2])
+    factor = np.exp(-2j * np.pi * np.arange(N // 2) / N) * odd
+    return np.concatenate([even + factor, even - factor])
+
+X_dft = dft_matrix(x)
+X_fft = fft_recursive(x)
+X_ref = np.fft.fft(x)
+match_dft = np.allclose(X_dft, X_ref)
+match_fft = np.allclose(X_fft, X_ref)
