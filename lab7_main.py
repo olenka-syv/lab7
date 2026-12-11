@@ -15,6 +15,9 @@ x0 = 2.5 * np.sin(2 * np.pi *5 *t) + 0.8 * np.sin(2 * np.pi * 15 *t + np.pi / 4)
 rng = np.random.default_rng(seed=1)
 noise = rng.normal(loc = 0.0, scale = 20.0, size = N)
 x = x0 + noise
+np.savez("signal_data.npz", t=t, x=x, x0=x0)
+data = np.load("signal_data.npz")
+t_loaded, x_loaded = data["t"], data["x"]
 
 def dft_matrix(x: np.ndarray) -> np.ndarray:
     """Еталон векторизованого прямого ДПФ без циклів (через Broadcasting)."""
