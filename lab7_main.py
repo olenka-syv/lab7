@@ -75,3 +75,13 @@ t0 = time.perf_counter()
 fft_recursive(x_bench)
 time_fft = (time.perf_counter() - t0) * 1000
 ratio = time_dft / time_fft
+
+X = fft_recursive(x)
+rmses = []
+M_values = np.arange(1, N // 2 + 1)
+for M in M_values:
+    x_rec = idft_approx(X, M)
+    rmse = np.sqrt(np.mean((x - x_rec) ** 2))
+    rmses.append(rmse)
+rmses = np.array(rmses)
+M_opt = M_values[np.where(rmses <= 0.28)[0][0]]
