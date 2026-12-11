@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import time
 # Глобальні налаштування стилю звіту
 plt.rcParams["figure.figsize"] = (12.5, 8.5)
 plt.rcParams["font.size"] = 10
@@ -65,3 +66,12 @@ X_fft = fft_recursive(x)
 X_ref = np.fft.fft(x)
 match_dft = np.allclose(X_dft, X_ref)
 match_fft = np.allclose(X_fft, X_ref)
+
+x_bench = rng.normal(0, 1, 1024)
+t0 = time.perf_counter()
+dft_matrix(x_bench)
+time_dft = (time.perf_counter() - t0) * 1000
+t0 = time.perf_counter()
+fft_recursive(x_bench)
+time_fft = (time.perf_counter() - t0) * 1000
+ratio = time_dft / time_fft
